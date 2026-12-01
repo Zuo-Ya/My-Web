@@ -1,42 +1,116 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>菜鸟教程</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Web of mine</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #eee;
+            font-family: sans-serif; /* 增加字体，看起来更舒服 */
+        }
+
+        /* 通用工具类 */
+        .flex {
+            display: flex;
+        }
+        .flex-1 {
+            flex: 1;
+        }
+        .column {
+            flex-direction: column;
+        }
+        .center {
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 颜色与阴影 */
+        .BaiSe {
+            background-color: #ffffff;
+        }
+        .box-shadow {
+            box-shadow: rgb(0 0 0 / 20%) 0px 2px 1px -1px,
+                rgb(0 0 0 / 14%) 0px 1px 1px 0px, 
+                rgb(0 0 0 / 12%) 0px 1px 3px 0px;
+        }
+
+        /* 间距 */
+        .mg8 { margin: 8px; }
+        .mgu8 { margin-top: 8px; }
+        
+        /* 特定高度 */
+        .ltou { height: 100px; }
+    </style>
 </head>
 
-<body>
-    <div style="
-              background-color: #f1f1f1;
-              text-align: center;
-              padding: 40px;
-              ">
-        <img src='https://img.k2r2.com/uploads/frombd/1/253/2321049431/3058528577.jpg' alt="头像" width="80px" height="80px">
-    </div>
-    <div style="
-              max-width: 700px；
-              margin: 30px auto；
-              border: 5px solid black;
-              padding: 15px;
-              lin-height: 1.7;
-              text-align: center;">
-        <p>
-            这是一个人网站，仅为学习观看使用。
-        </p>
-        <p>
-            后续网站将持续更新，欢迎浏览观看。
-        </p>
-    </div>
-    <div style="
-              background-color: #f1f1f1;
-              text-align: center;
-              padding: 40px
-              font-size: 12px
-              ">
-        <p>ZuoYa 的个人网站</p>
-    </div>
-</body>
+<body class="flex"><!-- 左侧栏 -->
 
+    <div style="width: 200px;" class="BaiSe mg8 box-shadow column flex">
+        
+        <!-- 头像块 -->
+        <div class="BaiSe flex mg8 ltou center box-shadow" style="margin-bottom: 0;">
+            <span>头像区</span>
+        </div>
+
+        <!-- 播放器块 -->
+        <div class="BaiSe flex mg8 center box-shadow" style="height: 400px;">
+            <span>播放器</span>
+        </div>
+        
+    </div>
+
+    <div style="overflow: auto;" class="BaiSe flex-1 mgu8 box-shadow column"><!-- 主内容区 -->
+        
+        <!-- 横幅 -->
+        <div style="height: 100px;" class="BaiSe flex flex-1 column mg8 box-shadow center">
+            <h2>大自爆</h2>
+        </div>
+
+        <!-- 导航栏 -->
+        <div style="height: 50px;" class="BaiSe flex flex-1 column mg8 box-shadow center">
+            <span>导航栏 / 搜索框</span>
+        </div>
+
+        <!-- 主内容 -->
+        <div class="BaiSe flex flex-1 column mg8">
+            <div style="height: 100px;" class="BaiSe mgu8 box-shadow center">文章 1</div>
+            <div style="height: 100px;" class="BaiSe mgu8 box-shadow center">文章 2</div>
+            <div style="height: 100px;" class="BaiSe mgu8 box-shadow center">文章 3</div>
+            <div style="height: 100px;" class="BaiSe mgu8 box-shadow center">文章 4</div>
+            <div style="height: 100px;" class="BaiSe mgu8 box-shadow center">文章 5</div>
+        </div>
+    </div>
+
+    <div style="width: 200px;" class="BaiSe mg8 mgu8 box-shadow column flex"><!--右侧栏-->
+        
+        <!-- 时钟 -->
+        <div style="height: 100px;" class="BaiSe flex column mg8 box-shadow center">
+            <span id="clock-display">时钟</span>
+        </div>
+
+        <!-- 日历 -->
+        <div style="height: 300px;" class="BaiSe flex column mgu8 box-shadow center">
+            <span>日历组件</span>
+        </div>
+        
+    </div>
+
+<script>
+    // 简单的时钟功能
+    function updateClock() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString();
+        document.getElementById('clock-display').textContent = timeString;
+    }
+
+    // 每秒更新一次时钟
+    setInterval(updateClock, 1000);
+    updateClock(); // 立即更新一次
+</script>
+
+</body>
 </html>
